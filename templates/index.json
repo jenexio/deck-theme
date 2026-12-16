@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "hero": {
+      "type": "deck-pile",
+      "settings": {
+        "speed": 5,
+        "autoplay": true,
+        "fill": 5
+      }
+    },
+    "hand": {
+      "type": "deck-fan",
+      "settings": {
+        "pick": "new",
+        "limit": 6,
+        "scheme": "base"
+      }
+    },
+    "tape": {
+      "type": "marquee",
+      "settings": {
+        "size": "medium",
+        "scheme": "dark"
+      }
+    },
+    "deals": {
+      "type": "deck-fan",
+      "settings": {
+        "pick": "sale",
+        "limit": 5,
+        "scheme": "surface"
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "scheme": "base"
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {
+        "scheme": "base"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "hand",
+    "tape",
+    "deals",
+    "reviews",
+    "news"
+  ]
+}

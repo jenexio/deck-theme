@@ -1,0 +1,96 @@
+/* Deck — off-white paper, ink black and a tomato red. Slides are a pile of cards: the active one
+   is dealt on top with a small turn; products are fanned like a hand of cards.
+   Straight bands, no curves. Every motion stops for visitors who ask for less motion. */
+
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-back: cubic-bezier(.34, 1.4, .64, 1); --ink: var(--c-text); }
+body { background: var(--c-bg); overflow-x: clip; }
+h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
+.button { gap: .55rem; border-width: 2px; box-shadow: 3px 3px 0 var(--ink); transition: transform .2s, box-shadow .2s; }
+.button:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+[dir="rtl"] .button .icon { transform: scaleX(-1); }
+
+/* ---------- header ---------- */
+.announcement { background: var(--c-accent); color: var(--c-on-accent); font-weight: 600; }
+.site-header { background: var(--c-bg); border-bottom: 2px solid var(--ink); }
+.site-nav__link { font-weight: 600; }
+.site-nav__link::after { height: 2px; background: var(--c-accent); }
+
+/* ---------- the pile ---------- */
+.dk { position: relative; padding-block: clamp(2.5rem, 5vw, 4.5rem); overflow: hidden; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px; border-bottom: 2px solid var(--ink); }
+.dk__show { position: relative; }
+.dk__pile { display: grid; }
+.dk__card { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; pointer-events: none; z-index: 1; }
+.dk__card[data-active] { pointer-events: auto; z-index: 5; }
+.dk__face { grid-column: 2; position: relative; justify-self: center; width: min(100%, 25rem); background: #fff; color: #111; border: 2px solid var(--ink); border-radius: var(--radius); padding: .9rem .9rem 1rem; box-shadow: 6px 6px 0 var(--ink); transform: rotate(var(--r)) scale(.94); transition: transform .7s var(--ease-out), box-shadow .7s; }
+.dk__card:not([data-active]) .dk__face { box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 60%, transparent); }
+.dk__card[data-active] .dk__face { transform: rotate(0); animation: dk-deal .8s var(--ease-back) both; }
+@keyframes dk-deal { from { transform: translate(18%, -22%) rotate(14deg) scale(1.04); opacity: 0; } 40% { opacity: 1; } to { transform: rotate(0); } }
+[dir="rtl"] .dk__card[data-active] .dk__face { animation-name: dk-deal-rtl; }
+@keyframes dk-deal-rtl { from { transform: translate(-18%, -22%) rotate(-14deg) scale(1.04); opacity: 0; } 40% { opacity: 1; } to { transform: rotate(0); } }
+.dk__no { position: absolute; top: 1.2rem; inset-inline-start: 1.2rem; z-index: 1; font-weight: 700; font-size: .8rem; background: var(--c-accent); color: var(--c-on-accent); padding: .2rem .45rem; border-radius: calc(var(--radius) - 2px); }
+.dk__pic { display: grid; place-items: center; aspect-ratio: 4 / 5; background: #f4f2ee; border-radius: calc(var(--radius) - 2px); overflow: hidden; }
+.dk__pic img { width: 100%; height: 100%; object-fit: contain; }
+.dk__cap { display: flex; justify-content: space-between; gap: 1rem; margin: .8rem .2rem 0; font-weight: 600; font-size: .95rem; }
+.dk__cap b { white-space: nowrap; }
+.dk__text { grid-column: 1; grid-row: 1; visibility: hidden; }
+.dk__card[data-active] .dk__text { visibility: visible; }
+.dk__eyebrow { font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--c-accent); margin-bottom: 1rem; }
+.dk__title { font-family: var(--f-head); font-size: clamp(2.3rem, 1.3rem + 3.4vw, 4.4rem); line-height: 1.04; margin: 0; overflow: hidden; padding-bottom: .06em; }
+.dk__title span { display: block; transform: translateY(105%); transition: transform .8s .15s var(--ease-out); }
+.dk__card[data-active] .dk__title span { transform: none; }
+.dk__body { color: var(--c-muted); font-size: 1.05rem; max-width: 42ch; margin-top: 1.25rem; opacity: 0; transition: opacity .6s .45s; }
+.dk__cta { margin-top: 2rem; opacity: 0; transition: opacity .6s .55s, transform .2s, box-shadow .2s; }
+.dk__card[data-active] :is(.dk__body, .dk__cta) { opacity: 1; }
+.dk__card:not([data-active]) * { transition-delay: 0s !important; transition-duration: .2s !important; }
+.dk__nav { position: relative; z-index: 6; display: flex; gap: .6rem; margin-top: 1.5rem; }
+.dk__arrow { width: 48px; height: 48px; display: grid; place-items: center; background: var(--c-bg); color: var(--ink); border: 2px solid var(--ink); border-radius: 50%; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+.dk__arrow:hover { background: var(--c-accent); color: var(--c-on-accent); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+[dir="rtl"] .dk__arrow .icon { transform: scaleX(-1); }
+.dk__empty { padding-block: 5rem; display: grid; gap: 1.5rem; justify-items: start; }
+@media (max-width: 760px) {
+  .dk__card { grid-template-columns: 1fr; gap: 1.75rem; }
+  .dk__face { grid-column: 1; grid-row: 1; width: min(78%, 18rem); }
+  .dk__text { grid-row: 2; }
+  .dk__title { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+}
+
+/* ---------- the hand of cards ---------- */
+.df { padding-block: clamp(3.5rem, 7vw, 6rem); overflow-x: clip; }
+.df__head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.df__title { font-family: var(--f-head); font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); margin: 0; }
+.df__all { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: inherit; text-decoration: none; border-bottom: 2px solid var(--c-accent); }
+[dir="rtl"] .df__all .icon { transform: scaleX(-1); }
+.df__grid { list-style: none; margin: 0; padding: 1rem 0 2rem; display: flex; justify-content: center; }
+.df__grid > li { flex: 0 1 15.5rem; min-width: 11rem; margin-inline: -.6rem; transform: rotate(var(--r)); transform-origin: 50% 120%; transition: transform .45s var(--ease-back); position: relative; z-index: 1; }
+.df__grid > li:hover { transform: rotate(0) translateY(-1.5rem) scale(1.04); z-index: 3; }
+.df__card { display: grid; gap: .35rem; background: #fff; color: #111; border: 2px solid var(--ink); border-radius: var(--radius); padding: .7rem .7rem .9rem; box-shadow: 4px 4px 0 var(--ink); text-decoration: none; }
+.df__pic { position: relative; display: block; aspect-ratio: 4 / 5; background: #f4f2ee; border-radius: calc(var(--radius) - 2px); overflow: hidden; }
+.df__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .4s; }
+.df__alt { opacity: 0; }
+.df__card:hover .df__alt { opacity: 1; }
+.df__idx { position: absolute; top: .5rem; inset-inline-start: .5rem; font-size: .72rem; font-weight: 700; color: #111; }
+.df__tag { position: absolute; top: .5rem; inset-inline-end: .5rem; background: var(--c-accent); color: var(--c-on-accent); font-size: .72rem; font-weight: 700; padding: .2rem .45rem; border-radius: 3px; }
+.df__tag--off { background: #111; }
+.df__name { font-weight: 600; font-size: .9rem; line-height: 1.3; margin-top: .25rem; }
+.df .price { font-size: .9rem; }
+@media (max-width: 900px) {
+  .df__grid { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 1.5rem; scrollbar-width: none; }
+  .df__grid > li { flex: 0 0 60%; margin-inline: -.5rem; scroll-snap-align: center; }
+}
+
+/* ---------- other bands ---------- */
+[data-scheme="surface"] { border-block: 2px solid var(--ink); }
+.card__media { border: 2px solid var(--ink); border-radius: var(--radius); }
+.testimonials .quote { background: #fff; color: #111; border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--ink); }
+.testimonials .quote:nth-child(odd) { transform: rotate(-1deg); }
+.testimonials .quote:nth-child(even) { transform: rotate(1deg); }
+.testimonials .stars { color: var(--c-accent); }
+.input { border: 2px solid var(--ink); }
+.site-footer { border-top: 2px solid var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dk *, .df * { transition: none !important; animation: none !important; }
+  .dk__title span { transform: none !important; }
+  .dk__body, .dk__cta { opacity: 1 !important; }
+}

@@ -1,0 +1,93 @@
+{%- comment -%}
+  Deck's slider: the slides are a pile of cards. The active card is dealt on top of the pile
+  (it drops in with a small turn), the others wait under it, each a little rotated. The title
+  rolls in like a counter. Every picture is shown whole on its card. Slides are the store's own
+  (Marketing → Sliders) topped up with the newest products; without the platform script the
+  first card stays on top.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign slides = s.items
+  if slides.size < s.fill
+    assign need = s.fill | minus: slides.size
+    assign extra = collections['all'].products | where: 'featured_image' | slice: 0, need
+    assign slides = slides | concat: extra
+  endif
+  assign count = slides.size
+-%}
+<section class="dk" aria-roledescription="carousel" aria-label="{{ 'slideshow.label' | t }}">
+  {%- if count == 0 -%}
+    <div class="dk__empty page-width">
+      <h1 class="dk__title">{{ 'slideshow.empty_title' | t }}</h1>
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'slideshow.shop_all' | t }}</a>
+    </div>
+  {%- else -%}
+  <div class="dk__show page-width" data-jx-slideshow{% if s.autoplay and count > 1 %} data-jx-autoplay="{{ s.speed | times: 1000 }}"{% endif %}>
+    <div class="dk__pile">
+    {%- for item in slides -%}
+      {%- liquid
+        if item.featured_image != blank
+          assign image = item.featured_image
+          assign title = item.title
+          assign text = item.description | strip_html | truncatewords: 16
+          assign url = item.url
+          assign label = 'slideshow.view_product' | t
+          assign price = item.price
+          assign available = item.available
+        else
+          assign image = item.image | default: item.product.featured_image
+          assign title = item.title | default: item.product.title
+          assign text = item.text
+          assign url = item.url | default: item.product.url
+          assign label = item.button_label | default: s.button_label
+          if label == blank
+            assign label = 'slideshow.discover' | t
+          endif
+          assign price = item.product.price
+          assign available = item.product.available
+        endif
+      -%}
+      <article class="dk__card" data-jx-slide{% if forloop.first %} data-active{% endif %} style="--r: {% cycle '-5deg', '4deg', '-2deg', '6deg', '-7deg', '3deg' %};" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ count }}"{{ item.attributes }}>
+        <div class="dk__face">
+          <span class="dk__no">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <div class="dk__pic">
+            {%- if image != blank -%}<img src="{{ image | image_url }}" alt="{{ title | escape }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>{%- endif -%}
+          </div>
+          <p class="dk__cap"><span>{{ title | truncate: 40 }}</span>{%- if price -%}<b>{{ price | money }}</b>{%- endif -%}</p>
+        </div>
+        <div class="dk__text">
+          {%- if s.eyebrow != blank -%}<p class="dk__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          {%- if forloop.first -%}<h1 class="dk__title"><span>{{ title }}</span></h1>{%- else -%}<h2 class="dk__title"><span>{{ title }}</span></h2>{%- endif -%}
+          {%- if text != blank -%}<p class="dk__body">{{ text }}</p>{%- endif -%}
+          {%- if url != blank -%}<a class="button dk__cta" href="{{ url }}">{{ label }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>{%- endif -%}
+        </div>
+      </article>
+    {%- endfor -%}
+    </div>
+    {%- if count > 1 -%}
+      <div class="dk__nav">
+        <button class="dk__arrow" type="button" data-jx-slide-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'arrow-left', size: 18 %}</button>
+        <button class="dk__arrow" type="button" data-jx-slide-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 18 %}</button>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.deck_pile.name",
+  "class": "section-dk",
+  "jx_category": "hero",
+  "blocks": [{ "type": "slide-item" }],
+  "settings": [
+    { "type": "store_items", "id": "items", "source": "slides", "item_block": "slide-item", "label": "t:sections.slideshow.slides" },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.slideshow.eyebrow" },
+    { "type": "text", "id": "button_label", "label": "t:sections.slideshow.button_label" },
+    { "type": "checkbox", "id": "autoplay", "label": "t:sections.slideshow.autoplay", "default": true },
+    { "type": "range", "id": "speed", "label": "t:sections.slideshow.speed", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 5 },
+    { "type": "range", "id": "fill", "label": "t:sections.dune_hero.fill", "min": 0, "max": 6, "step": 1, "default": 5 }
+  ],
+  "presets": [{ "name": "t:sections.deck_pile.name" }]
+}
+{% endschema %}

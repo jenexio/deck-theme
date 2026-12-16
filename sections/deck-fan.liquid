@@ -1,0 +1,80 @@
+{%- comment -%}
+  Products fanned out like a hand of cards: each card a little turned and overlapping the next.
+  On hover a card straightens and rises above the others. On a phone the hand scrolls sideways.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign source = s.collection | default: collections['all']
+  assign products = source.products
+  if s.pick == 'sale'
+    assign products = products | where: 'compare_at_price'
+    assign key = 'featured.sale_title'
+  elsif s.pick == 'more'
+    assign products = products | reverse
+    assign key = 'featured.more_title'
+  else
+    assign key = 'featured.title'
+  endif
+  assign products = products | slice: 0, s.limit
+  assign title = s.title
+  if title == blank
+    assign title = key | t
+  endif
+-%}
+{%- if products.size > 0 or request.design_mode -%}
+<section class="df" data-scheme="{{ s.scheme }}">
+  <div class="page-width">
+    <header class="df__head">
+      <h2 class="df__title">{{ title }}</h2>
+      <a class="df__all" href="{{ source.url }}">{{ 'featured.view_all' | t }}{% render 'icon', name: 'arrow-right', size: 14 %}</a>
+    </header>
+    {%- if products.size > 0 -%}
+    <ul class="df__grid" role="list">
+      {%- for product in products -%}
+        <li style="--r: {% cycle '-6deg', '-2deg', '2deg', '6deg', '-4deg', '4deg' %};">
+          <a class="df__card" href="{{ product.url }}">
+            <span class="df__pic">
+              {%- if product.featured_image -%}
+                <img src="{{ product.featured_image | image_url }}" alt="" loading="lazy">
+                {%- if product.images[1] -%}<img class="df__alt" src="{{ product.images[1] | image_url }}" alt="" loading="lazy">{%- endif -%}
+              {%- endif -%}
+              <span class="df__idx">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              {%- if product.compare_at_price > product.price -%}<span class="df__tag">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+              {%- unless product.available -%}<span class="df__tag df__tag--off">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
+            </span>
+            <span class="df__name">{{ product.title }}</span>
+            {% render 'price', product: product %}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- else -%}
+      <p class="muted">{{ 'featured.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.deck_fan.name",
+  "class": "section-vg",
+  "jx_category": "products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:general.title" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured.collection" },
+    {
+      "type": "select", "id": "pick", "label": "t:sections.featured.pick", "default": "new",
+      "options": [
+        { "value": "new", "label": "t:sections.featured.pick_new" },
+        { "value": "sale", "label": "t:sections.featured.pick_sale" },
+        { "value": "more", "label": "t:sections.featured.pick_more" }
+      ]
+    },
+    { "type": "range", "id": "limit", "label": "t:sections.featured.limit", "min": 2, "max": 10, "step": 1, "default": 6 },
+    { "type": "select", "id": "scheme", "label": "t:general.scheme", "default": "base",
+      "options": [{ "value": "base", "label": "t:general.scheme_base" }, { "value": "surface", "label": "t:general.scheme_surface" }] }
+  ],
+  "presets": [{ "name": "t:sections.deck_fan.name" }]
+}
+{% endschema %}

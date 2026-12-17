@@ -3,8 +3,8 @@
 <p align="center"><em>Paper white, ink and tomato red: a pile of cards that deals the next slide on top, products fanned like a hand of cards, hard shadows. For fashion, sneakers, streetwear and stationery.</em></p>
 
 <p align="center">
-  <a href="https://github.com/jenexio/deck-theme/releases/latest/download/deck-theme-1.1.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-deck--theme--1.1.0.zip-f0482a?style=flat-square"></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-151311?style=flat-square">
+  <a href="https://github.com/jenexio/deck-theme/releases/latest/download/deck-theme-1.2.0.zip"><img alt="Download" src="https://img.shields.io/badge/download-deck--theme--1.2.0.zip-f0482a?style=flat-square"></a>
+  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-151311?style=flat-square">
   <img alt="Languages" src="https://img.shields.io/badge/languages-FR%20%C2%B7%20EN%20%C2%B7%20AR-151311?style=flat-square">
   <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-151311?style=flat-square">
 </p>
@@ -53,7 +53,7 @@ The slider takes the store's slides (Marketing → Slides). When there are fewer
 
 ## Install
 
-1. Download [`deck-theme-1.1.0.zip`](https://github.com/jenexio/deck-theme/releases/latest/download/deck-theme-1.1.0.zip).
+1. Download [`deck-theme-1.2.0.zip`](https://github.com/jenexio/deck-theme/releases/latest/download/deck-theme-1.2.0.zip).
 2. In Jenexio: **Online store → Themes → Add a theme → Import a zip**.
 3. Open **Personnaliser** to set the colours, fonts and sections, then **Publish**.
 
@@ -74,6 +74,14 @@ templates/   which sections each page shows
 Edit them in Jenexio's code editor, or here, then zip these folders and import the zip again.
 
 ## Changes
+
+**1.2.0**
+
+- The product page panel stays straight so its text is sharp.
+- More room between the fanned cards: none covers another.
+- Pictures in this README come from a demo store with products of the theme's own trade.
+- Arabic: sale badges read « -20% », words are never pulled apart by letter spacing, and English titles keep their word order.
+- The « In stock » green stays readable on dark and light colours.
 
 **1.1.0**
 

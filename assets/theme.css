@@ -61,7 +61,7 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 .df__title { font-family: var(--f-head); font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem); margin: 0; }
 .df__all { display: inline-flex; align-items: center; gap: .35rem; font-weight: 700; color: inherit; text-decoration: none; border-bottom: 2px solid var(--c-accent); }
 [dir="rtl"] .df__all .icon { transform: scaleX(-1); }
-.df__grid { list-style: none; margin: 0; padding: 1rem .5rem 2rem; display: flex; justify-content: center; gap: clamp(.5rem, 1vw, 1rem); }
+.df__grid { list-style: none; margin: 0; padding: 1rem 1rem 2rem; display: flex; justify-content: center; gap: clamp(1rem, 2vw, 1.75rem); }
 /* The cards lean like a hand of cards but never cover each other's name: a small gap, a small tilt. */
 .df__grid > li { flex: 1 1 0; max-width: 15.5rem; min-width: 0; transform: rotate(calc(var(--r) * .5)); transform-origin: 50% 120%; transition: transform .45s var(--ease-back); position: relative; z-index: 1; }
 .df__grid > li:hover { transform: rotate(0) translateY(-1.5rem) scale(1.04); z-index: 3; }
@@ -97,8 +97,8 @@ h1, h2, h3, .h-display { font-weight: var(--fw-head); letter-spacing: 0; }
 }
 
 /* Product page: the words on a paper card with a hard ink shadow, tilted a little. */
-.product[data-layout="panel"] .product__info { background: #fff; border: 2px solid var(--c-text); box-shadow: 8px 8px 0 var(--c-text); rotate: .6deg; }
+.product[data-layout="panel"] .product__info { background: #fff; border: 2px solid var(--c-text); box-shadow: 8px 8px 0 var(--c-text); }
 .product__main { border: 2px solid var(--c-text); }
 .product__thumb[aria-current="true"] { border: 2px solid var(--c-text); box-shadow: 3px 3px 0 var(--c-accent); }
-[dir="rtl"] .product[data-layout="panel"] .product__info { box-shadow: -8px 8px 0 var(--c-text); rotate: -.6deg; }
-@media (max-width: 989px) { .product[data-layout="panel"] .product__info { rotate: 0deg; box-shadow: 5px 5px 0 var(--c-text); } }
+[dir="rtl"] .product[data-layout="panel"] .product__info { box-shadow: -8px 8px 0 var(--c-text); }
+@media (max-width: 989px) { .product[data-layout="panel"] .product__info { box-shadow: 5px 5px 0 var(--c-text); } }

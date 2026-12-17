@@ -39,7 +39,7 @@
                 {%- if product.images[1] -%}<img class="df__alt" src="{{ product.images[1] | image_url }}" alt="" loading="lazy">{%- endif -%}
               {%- endif -%}
               <span class="df__idx">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-              {%- if product.compare_at_price > product.price -%}<span class="df__tag">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
+              {%- if product.compare_at_price > product.price -%}<span class="df__tag" dir="ltr">-{{ product.discount_percent | default: 0 | round }}%</span>{%- endif -%}
               {%- unless product.available -%}<span class="df__tag df__tag--off">{{ 'product.sold_out' | t }}</span>{%- endunless -%}
             </span>
             <span class="df__name">{{ product.title }}</span>

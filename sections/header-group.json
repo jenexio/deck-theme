@@ -23,7 +23,22 @@
         "layout": "start",
         "logo_height": 32,
         "sticky": true
-      }
+      },
+      "blocks": {
+        "cart": {
+          "type": "cart-button",
+          "static": true,
+          "settings": {
+            "panel_look": "card",
+            "panel_anim": "bounce",
+            "panel_speed": 420,
+            "panel_button_radius": 6,
+            "panel_lines_anim": true,
+            "panel_options_look": "tags"
+          }
+        }
+      },
+      "block_order": []
     }
   },
   "order": [
